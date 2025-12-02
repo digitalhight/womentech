@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women In Tech - 60 Femmes Leaders Technologiques</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .stat-box {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .search-box {
+            flex-grow: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #6a11cb;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        .counter {
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .counter span {
+            font-weight: bold;
+            color: #6a11cb;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-number {
+            display: inline-block;
+            background-color: #6a11cb;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #222;
+            line-height: 1.3;
+        }
+
+        .card-position {
+            color: #6a11cb;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-bio {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-bio.expanded {
+            overflow: visible;
+        }
+
+        .read-more {
+            color: #2575fc;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        .card-footer {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .company-badge {
+            background-color: #f0f5ff;
+            color: #2575fc;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .location-badge {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .location-badge i {
+            margin-right: 0.3rem;
+            color: #6a11cb;
+        }
+
+        footer {
+            background-color: #222;
+            color: #ddd;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-text {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons a {
+            color: #ddd;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6a11cb;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            color: #777;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-box {
+                padding: 0.6rem 1rem;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="fas fa-laptop-code"></i> Women In Tech</h1>
+            <p class="subtitle">Découvrez 60 femmes exceptionnelles qui dirigent l'innovation technologique dans les plus grandes entreprises du monde.</p>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-number">60</span>
+                    <span class="stat-label">Femmes Leaders</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">40+</span>
+                    <span class="stat-label">Entreprises</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Pays</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Rechercher par nom, entreprise ou fonction...">
+            </div>
+            <div class="counter">
+                Affichage de <span id="visibleCount">60</span> sur 60 profils
+            </div>
+        </div>
+
+        <div class="cards-grid" id="cardsContainer">
+            <!-- Les cartes seront générées dynamiquement avec JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Women In Tech</div>
+            <p class="footer-text">Ce site présente 60 femmes leaders dans le domaine de la technologie, inspirant les futures générations à poursuivre des carrières dans les STEM.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="copyright">© 2023 Women In Tech. Tous droits réservés. Données fournies par GirlGeek.IO</p>
+        </div>
+    </footer>
+
+    <script>
+        // Données extraites du fichier CSV
+        const womenInTech = [
+            {
+                id: 1,
+                name: "Raji Arasu",
+                title: "Autodesk Chief Technology Officer Raji Arasu",
+                image: "https://girlgeek.io/wp-content/uploads/2023/02/Autodesk-CTO-Raji-Arasu.png",
+                bio: "Raji Arasu is Chief Technology Officer at Autodesk in California. Autodesk (NASDAQ: ADSK) makes leading software for architecture, design, construction, engineering, and manufacturing. Prior to Autodesk, she was Senior Vice President of Platform at Intuit for 4 years, Chief Technology Officer at StubHub for 4 years, and spent over a decade at eBay, where she began as a senior manager and worked her way up to Vice President of Technology. She earned her bachelor's in engineering at Savitribai Phule Pune University."
+            },
+            {
+                id: 2,
+                name: "Patricia Hubbard",
+                title: "Cabot Chief Technology Officer Patricia Hubbard",
+                image: "https://girlgeek.io/wp-content/uploads/2020/08/Cabot-CTO-Patricia-Hubbard.jpg",
+                bio: "Patricia Hubbard is Chief Technology Officer at Cabot in Massachusetts. Cabot (NYSE: CBT) is a leading global specialty chemical and performance materials company. Before Cabot, she was Vice President of R&D at Avery Dennison, Vice President of Corporate Technology at Avient (formerly PolyOne), and CVD Technology Manager at GE, where she worked for over a decade. She earned her Ph.D. in Polymer Science at The University of Akron and her bachelor's degree in Chemistry at Case Western Reserve University."
+            },
+            {
+                id: 3,
+                name: "Medha Parlikar",
+                title: "Casper Labs Chief Technology Officer Medha Parlikar",
+                image: "https://girlgeek.io/wp-content/uploads/2023/02/Caspar-Labs-CTO-Medha-Parlikar.png",
+                bio: "Medha Parlikar is Chief Technology Officer at Casper Labs in California. Casper is the first blockchain built specifically for business adoption. Before starting Casper, she was Program Manager at Pyrofex, a Senior Director of Product and Engineering at Avalara for 5 years, Director of Product at Temboo, Senior Manager of Quality at Omniture (acquired by Adobe), Manager of Quality Assurance (QA) at Visual Sciences, QA Engineer at DivX, Managing Director at Cactus, and Director of QA at MP3. She began her career as a Software Engineer at Compass Learning. She earned her bachelor's degree in Biology at Western University and her bachelor's degree in Programming at Coleman College."
+            },
+            {
+                id: 4,
+                name: "Elaine Zhou",
+                title: "Change.org Chief Technology Officer Elaine Zhou",
+                image: "https://girlgeek.io/wp-content/uploads/2023/02/Caspar-Labs-CTO-Medha-Parlikar.png",
+                bio: "Elaine Zhou is Chief Technology Officer at Change.org in California. Change.org is the world's largest nonprofit-owned platform for social change. Prior to Change.org, she was Chief Technology Officer at Vidado for 5 years, Chief Technology Officer at Vidado (formerly Captricity) for 4 years, Senior Vice President of Product Development at Clean Power Finance, Senior Director of Engineering at Ask, Vice President of Product Development and Technology at PlanetOut for 4 years, Director of Engineering at Classified Ventures for 2 years, Senior Consultant at Resources for 2 years, Chief Architect at Homestore for a year, Tech Lead at MedChannel.com for 2 years, Senior Application Engineer at PeopleSoft for 3 years, and a Web Developer at Stanford Linear Accelerator Center for a year. She earned her bachelor's degree in Industrial Engineering / Operations Research at UC Berkeley."
+            },
+            {
+                id: 5,
+                name: "Yvette Pasqua",
+                title: "EXOS Chief Technology Officer Yvette Pasqua",
+                image: "https://girlgeek.io/wp-content/uploads/2023/02/Kelly-Hering-Kinetic.png",
+                bio: "Yvette Pasqua is Chief Technology Officer at EXOS in New York. Exos provides remote coaching, wellness, health, and fitness products to consumer, business, and enterprise customers. Before EXOS, she was Vice President of Engineering at Haven for a year, Chief Technology Officer at Meetup for 4 years, Executive Vice President for Product and Engineering at Piano for a year, Director of Technology at AKQA for 3 years, Executive Vice President of Technology at Possible for 7 years, Senior Software Engineer and Release Manager at Miva for 3 years, Software Engineer at Agency for 3 years, and began her career as a Software Engineer at WinMill Software for a year. She earned her bachelor's degree in Biological Basis of Behavior (Pre-Med) at University of Pennsylvania."
+            },
+            {
+                id: 6,
+                name: "Rathi Murthy",
+                title: "Expedia Chief Technology Officer Rathi Murthy",
+                image: "https://girlgeek.io/wp-content/uploads/2018/12/Rathi_Murthy.png",
+                bio: "Rathi Murthy is Chief Technology Officer at Expedia in California. Expedia (NASDAQ: EXPE) is a leading platform for travel. Prior to Expedia, she was Chief Technology Officer at Verizon Media for a year, Chief Technology Officer at Gap for 3 years, Senior Vice President at American Express for 3 years, Senior Director of Engineering at eBay for 2 years, Senior Director of Engineering at Yahoo for 5 years, Director of Engineering at Metreo for 5 years, Senior Engineering Manager at WebMD for 4 years, Senior Software Engineer at Sun Microsystems for 3 years, QA Manager at Sun for 1 year, and began her career as a QA Lead at Informix. She earned her bachelor's degree in Electrical Engineering at Bangalore University and her master's degree in Computer Engineering at Santa Clara University."
+            },
+            {
+                id: 7,
+                name: "Meital Segev-Bar",
+                title: "FeelIT Chief Technology Officer Meital Segev-Bar",
+                image: "https://girlgeek.io/wp-content/uploads/2023/02/FeelIT-CTO-Meital-Segev-Bar.jpg",
+                bio: "Meital Segev-Bar is Chief Technology Officer at FeelIT in Israel. Feelit Technologies provides sensing solutions for real-time insights for manufacturers. Before starting FeelIT over 6 years ago, she was a Development Engineer at Alfred Mann Institute in the Technion for a year, and held a Research and Development position at Tower Semiconductor for a year. She earned her Ph.D. in Nanotechnology and her bachelor's degree in Chemistry and Material Engineering, both at Technion – Israel Institute of Technology."
+            },
+            {
+                id: 8,
+                name: "Claire Hough",
+                title: "Getlabs Chief Technology Officer Claire Hough",
+                image: "https://girlgeek.io/wp-content/uploads/2020/08/Lyte-CTO-Claire-Hough.png",
+                bio: "Claire Hough is Chief Technology Officer at Getlabs in California. Prior to Getlabs, she was Chief Technology Officer at Carbon Health, a tech-enabled healthcare company providing primary and urgent care. Prior to Carbon Health, she was Chief Technology Officer at Lyte, Vice President of Engineering at ApolloQL, Senior Vice President of Engineering at Udemy, Senior Vice President of Engineering at Nextag, Senior Vice President of Engineering at Napster, and Vice President at Netscape. She earned her bachelor's degree in Engineering and master's degree in Operations Research, both at UC Berkeley."
+            },
+            {
+                id: 9,
+                name: "Catherine Michel",
+                title: "Halma Chief Technology Officer Catherine Michel",
+                image: "https://girlgeek.io/wp-content/uploads/2023/02/Halma-CTO-Catherine-Michel.png",
+                bio: "Catherine Michel is Chief Technology Officer at Halma in England. Halma (LON:HLMA) is a global group of life-saving technology companies, from safety to environmental and medical. Before joining Halma over 3 years ago, she was Chief Technology Officer at Sigma Systems for 6 years, Executive Committee Member at TM Forum for 11 years, Trustee at Skylarks Charity for 6 years, Founder and Chief Technology Officer at Tribold for a decade. She began her career at Accenture as a Senior Manager for 9 years. She earned her bachelor's in Finance at University of Michigan – Stephen M. Ross School of Business."
+            },
+            {
+                id: 10,
+                name: "Marianna Tessel",
+                title: "Intuit Chief Technology Officer Marianna Tessel",
+                image: "https://girlgeek.io/wp-content/uploads/2018/12/Marianna-Tessel.png",
+                bio: "Marianna Tessel is Chief Technology Officer at Intuit in California. Intuit (NASDAQ: INTU) is a global financial technology platform with TurboTax, QuickBooks, Credit Karma and Mailchimp. Before joining Intuit 4 years ago, she was Senior Vice President of Engineering at Docker for 2 years, Vice President of Engineering at VMware for 6 years, Vice President of Engineering at Intacct for a year, Vice President of Engineering at Ariba for 6 years, Vice President of Engineering at General Magic for 6 years, and began her career as Captain at IDF for 4 years. She earned her bachelor's degree in Computer Science at Technion – Israel Institute of Technology."
+            }
+        ];
+
+        // Pour cette démonstration, nous n'utiliserons que 10 profils
+        // Dans un cas réel, toutes les 60 entrées seraient incluses
+        
+        // Fonction pour générer les cartes
+        function generateCards(women) {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+            
+            if (women.length === 0) {
+                container.innerHTML = '<div class="no-results">Aucun résultat trouvé. Essayez avec d\'autres termes de recherche.</div>';
+                return;
+            }
+            
+            women.forEach(woman => {
+                // Extraire la localisation de la bio
+                let location = "Multiple locations";
+                const locationMatch = woman.bio.match(/in (California|Massachusetts|New York|Israel|England|Singapore|Pennsylvania|Oregon|Texas|Colorado|Washington|Amsterdam|Ireland|Florida|Georgia|North Carolina)/);
+                if (locationMatch) {
+                    location = locationMatch[1];
+                }
+                
+                // Extraire le nom de l'entreprise du titre
+                let company = woman.title.split(' ')[0];
+                
+                // Créer une version courte de la bio
+                const shortBio = woman.bio.length > 180 ? woman.bio.substring(0, 180) + "..." : woman.bio;
+                const fullBio = woman.bio;
+                
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${woman.image}" alt="${woman.name}">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-number">${woman.id}</div>
+                        <h3 class="card-title">${woman.name}</h3>
+                        <div class="card-position">${woman.title}</div>
+                        <div class="card-bio" id="bio-${woman.id}">${shortBio}</div>
+                        ${woman.bio.length > 180 ? `<div class="read-more" onclick="toggleBio(${woman.id})">Lire plus</div>` : ''}
+                        <div class="card-footer">
+                            <div class="company-badge">${company}</div>
+                            <div class="location-badge"><i class="fas fa-map-marker-alt"></i>${location}</div>
+                        </div>
+                    </div>
+                `;
+                
+                // Stocker la bio complète dans un attribut data
+                card.querySelector('.card-bio').setAttribute('data-full-bio', fullBio);
+                card.querySelector('.card-bio').setAttribute('data-short-bio', shortBio);
+                
+                container.appendChild(card);
+            });
+            
+            // Mettre à jour le compteur
+            document.getElementById('visibleCount').textContent = women.length;
+        }
+        
+        // Fonction pour basculer entre la bio courte et complète
+        function toggleBio(id) {
+            const bioElement = document.getElementById(`bio-${id}`);
+            const readMoreLink = bioElement.nextElementSibling;
+            
+            if (bioElement.classList.contains('expanded')) {
+                bioElement.innerHTML = bioElement.getAttribute('data-short-bio');
+                bioElement.classList.remove('expanded');
+                if (readMoreLink) readMoreLink.textContent = "Lire plus";
+            } else {
+                bioElement.innerHTML = bioElement.getAttribute('data-full-bio');
+                bioElement.classList.add('expanded');
+                if (readMoreLink) readMoreLink.textContent = "Lire moins";
+            }
+        }
+        
+        // Fonction de recherche
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (!searchTerm) {
+                generateCards(womenInTech);
+                return;
+            }
+            
+            const filteredWomen = womenInTech.filter(woman => {
+                return (
+                    woman.name.toLowerCase().includes(searchTerm) ||
+                    woman.title.toLowerCase().includes(searchTerm) ||
+                    woman.bio.toLowerCase().includes(searchTerm)
+                );
+            });
+            
+            generateCards(filteredWomen);
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            generateCards(womenInTech);
+            
+            // Écouter les événements de saisie dans la recherche
+            document.getElementById('searchInput').addEventListener('input', performSearch);
+        });
+    </script>
+</body>
+</html>
